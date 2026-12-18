@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Diagnosis &amp; Repair - Linux Server Doctor{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">Smart Diagnosis &amp; Controlled Repair Assistant</h2>
+  {% if user.role == 'admin' %}
+  <button class="btn btn-info fw-semibold" onclick="triggerDiagnosis(this)">Run &amp; Save Diagnosis</button>
+  {% endif %}
+</div>
+
+<div class="card card-doctor mb-4">
+  <div class="card-header">Detected Problems</div>
+  <div class="card-body">
+    {% if diag.findings %}
+      {% for f in diag.findings %}
+      <div class="border border-secondary rounded p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <span class="badge bg-{{ 'danger' if f.severity == 'critical' else 'warning text-dark' }} text-uppercase me-2">{{ f.severity }}</span>
+            <strong>{{ f.title }}</strong>
+          </div>
+          {% if user.role == 'admin' and f.repair_action_id %}
+          <button class="btn btn-sm btn-outline-warning" onclick="runApprovedRepair('{{ f.repair_action_id }}', {{ f.repair_target|tojson }})">
+            Approve Repair ({{ f.repair_action_id }})
+          </button>
+          {% endif %}
+        </div>
+        <p class="mt-2 mb-1">{{ f.explanation }}</p>
+        <div class="small text-secondary"><strong>Possible Causes:</strong> {{ f.possible_causes|join(', ') }}</div>
+        <div class="small mt-1"><strong>Recommended Commands:</strong>
+          {% for cmd in f.recommended_commands %}<code>{{ cmd }}</code>{% if not loop.last %}, {% endif %}{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-success mb-0">No abnormal conditions detected.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card card-doctor">
+      <div class="card-header">Allowlisted Repair Operations</div>
+      <div class="card-body">
+        {% for r in repairs %}
+        <div class="border-bottom border-secondary pb-2 mb-2">
+          <div class="d-flex justify-content-between align-items-center">
+            <strong>{{ r.label }}</strong>
+            {% if user.role == 'admin' and not r.requires_target %}
+            <button class="btn btn-sm btn-outline-info" onclick="runApprovedRepair('{{ r.action_id }}')">Run</button>
+            {% endif %}
+          </div>
+          <div class="small text-secondary">{{ r.description }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card card-doctor">
+      <div class="card-header">Repair Audit History</div>
+      <div class="table-responsive">
+        <table class="table table-doctor table-sm mb-0">
+          <thead><tr><th>Time</th><th>Action</th><th>By</th><th>Result</th><th>Verification</th></tr></thead>
+          <tbody>
+            {% for h in repair_history %}
+            <tr>
+              <td>{{ h.timestamp }}</td>
+              <td>{{ h.action_id }}{% if h.target %} ({{ h.target }}){% endif %}</td>
+              <td>{{ h.executed_by }}</td>
+              <td><span class="badge bg-{{ 'success' if h.success else 'danger' }}">{{ 'OK' if h.success else 'Failed' }}</span></td>
+              <td class="small text-secondary">{{ h.verification_result }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-secondary">No repairs executed yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

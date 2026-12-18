@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Services - Linux Server Doctor{% endblock %}
+{% block content %}
+<h2 class="mb-4">Linux Service Management</h2>
+
+<div class="card card-doctor mb-4">
+  <div class="card-header">Monitored Services</div>
+  <div class="table-responsive">
+    <table class="table table-doctor mb-0">
+      <thead><tr><th>Service</th><th>Status</th><th>State</th><th>Recommendation</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for s in svc_data.services %}
+        <tr>
+          <td class="fw-semibold">{{ s.name }}</td>
+          <td>
+            <span class="badge bg-{{ 'success' if s.healthy else ('secondary' if not s.installed else 'danger') }}">
+              {{ s.status }}
+            </span>
+          </td>
+          <td>{{ s.active_state }}</td>
+          <td class="small text-secondary">{{ s.recommendation }}</td>
+          <td>
+            {% if user.role == 'admin' and s.installed %}
+            <button class="btn btn-sm btn-outline-warning" onclick="runApprovedRepair('restart_service', '{{ s.name }}')">Restart</button>
+            {% else %}
+            <span class="text-secondary small">-</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card card-doctor">
+  <div class="card-header">Recent Service History</div>
+  <div class="table-responsive">
+    <table class="table table-doctor table-sm mb-0">
+      <thead><tr><th>Timestamp</th><th>Service</th><th>Status</th><th>Details</th></tr></thead>
+      <tbody>
+        {% for h in history %}
+        <tr><td>{{ h.timestamp }}</td><td>{{ h.service_name }}</td><td>{{ h.status }}</td><td class="small text-secondary">{{ h.details }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

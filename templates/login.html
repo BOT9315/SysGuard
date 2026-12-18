@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Login - Linux Server Doctor{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-4">
+    <div class="card card-doctor shadow">
+      <div class="card-header text-center py-3">Sign In to Linux Server Doctor</div>
+      <div class="card-body p-4">
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-info w-100 fw-semibold">Sign In</button>
+        </form>
+        <p class="text-secondary small mt-3 mb-0">
+          Role-based access enabled (<code>admin</code> / <code>viewer</code>). Configure credentials via environment variables before production use.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

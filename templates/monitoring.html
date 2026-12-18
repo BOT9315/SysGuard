@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}System Monitoring - Linux Server Doctor{% endblock %}
+{% block content %}
+<h2 class="mb-4">Real-Time System &amp; Network Monitoring</h2>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="card card-doctor p-3">
+      <h6 class="mb-3">CPU &amp; RAM Utilization (%)</h6>
+      <canvas id="cpuRamChart" height="140"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card card-doctor p-3">
+      <h6 class="mb-3">Disk &amp; Swap Utilization (%)</h6>
+      <canvas id="diskSwapChart" height="140"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-12">
+    <div class="card card-doctor p-3">
+      <h6 class="mb-3">Cumulative Network Traffic (MB)</h6>
+      <canvas id="netChart" height="90"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="card card-doctor">
+  <div class="card-header">Top Running Processes</div>
+  <div class="table-responsive">
+    <table class="table table-doctor table-sm mb-0">
+      <thead><tr><th>PID</th><th>Name</th><th>User</th><th>CPU %</th><th>Memory %</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for p in sys_data.top_processes %}
+        <tr>
+          <td>{{ p.pid }}</td><td>{{ p.name }}</td><td>{{ p.username }}</td>
+          <td>{{ p.cpu_percent }}%</td><td>{{ p.memory_percent }}%</td><td>{{ p.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const historyData = {{ history|tojson }};
+const labels = historyData.map(r => r.timestamp.slice(11));
+
+new Chart(document.getElementById("cpuRamChart"), {
+  type: "line",
+  data: {
+    labels,
+    datasets: [
+      { label: "CPU %", data: historyData.map(r => r.cpu_percent), borderColor: "#38bdf8", tension: 0.3 },
+      { label: "RAM %", data: historyData.map(r => r.ram_percent), borderColor: "#a78bfa", tension: 0.3 }
+    ]
+  },
+  options: { scales: { y: { min: 0, max: 100 } } }
+});
+
+new Chart(document.getElementById("diskSwapChart"), {
+  type: "line",
+  data: {
+    labels,
+    datasets: [
+      { label: "Disk %", data: historyData.map(r => r.disk_percent), borderColor: "#34d399", tension: 0.3 },
+      { label: "Swap %", data: historyData.map(r => r.swap_percent), borderColor: "#fbbf24", tension: 0.3 }
+    ]
+  },
+  options: { scales: { y: { min: 0, max: 100 } } }
+});
+
+new Chart(document.getElementById("netChart"), {
+  type: "line",
+  data: {
+    labels,
+    datasets: [
+      { label: "Sent (MB)", data: historyData.map(r => +(r.net_sent_bytes / 1048576).toFixed(2)), borderColor: "#f472b6", tension: 0.3 },
+      { label: "Received (MB)", data: historyData.map(r => +(r.net_recv_bytes / 1048576).toFixed(2)), borderColor: "#60a5fa", tension: 0.3 }
+    ]
+  }
+});
+</script>
+{% endblock %}

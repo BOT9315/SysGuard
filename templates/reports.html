@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Reports - Linux Server Doctor{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">Health, Security, SSL &amp; Backup Reports</h2>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-info btn-sm" href="{{ url_for('api_report') }}" target="_blank">Download JSON Report</a>
+    {% if user.role == 'admin' %}
+    <button class="btn btn-info btn-sm fw-semibold" onclick="createBackupNow(this)">Create Backup Now</button>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card card-doctor mb-4">
+      <div class="card-header">Daily Health &amp; Performance Summary</div>
+      <div class="card-body">
+        <p class="mb-1"><strong>Recorded Metric Snapshots:</strong> {{ history|length }}</p>
+        <p class="mb-1"><strong>Current CPU / RAM / Disk:</strong> {{ sys_data.cpu_percent }}% / {{ sys_data.ram_percent }}% / {{ sys_data.disk_percent }}%</p>
+        <p class="mb-0"><strong>Uptime:</strong> {{ sys_data.uptime_human }}</p>
+      </div>
+    </div>
+
+    <div class="card card-doctor">
+      <div class="card-header">SSL Certificate Status</div>
+      <div class="card-body">
+        {% if ssl_data.certificates %}
+          {% for c in ssl_data.certificates %}
+          <div>{{ c.host }}:{{ c.port }} &mdash; <strong>{{ c.status }}</strong> ({{ c.expires_at or 'N/A' }})</div>
+          {% endfor %}
+        {% else %}
+          <p class="text-secondary mb-0">No external SSL targets configured. Set <code>LSD_SSL_HOST</code> to monitor HTTPS expiry.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card card-doctor mb-4">
+      <div class="card-header">Backup Report</div>
+      <div class="card-body">
+        <p class="mb-1"><strong>Backup Directory:</strong> <code>{{ bkp_data.backup_dir }}</code></p>
+        <p class="mb-1"><strong>Available Archives:</strong> {{ bkp_data.available_count }}</p>
+        {% if bkp_data.latest_backup %}
+        <p class="mb-0"><strong>Latest:</strong> {{ bkp_data.latest_backup.name }} ({{ bkp_data.latest_backup.age_hours }}h ago, Valid: {{ bkp_data.latest_backup.integrity.valid }})</p>
+        {% else %}
+        <p class="text-warning mb-0">No backups created yet.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card card-doctor">
+      <div class="card-header">Security &amp; Alert Summary</div>
+      <div class="card-body">
+        <p class="mb-1"><strong>Failed SSH Attempts:</strong> {{ sec_data.failed_ssh_attempts }}</p>
+        <p class="mb-0"><strong>Total Recorded Alerts:</strong> {{ alerts|length }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

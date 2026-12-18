@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Security - Linux Server Doctor{% endblock %}
+{% block content %}
+<h2 class="mb-4">Security &amp; Log Analysis</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card card-doctor p-3">
+      <div class="text-secondary small">Failed SSH Attempts</div>
+      <div class="metric-value text-warning">{{ sec_data.failed_ssh_attempts }}</div>
+      <small class="text-secondary">Auto-blocking: Disabled (Admin approval required)</small>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-doctor p-3">
+      <div class="text-secondary small">UFW Firewall</div>
+      <div class="metric-value">{{ 'Active' if sec_data.ufw.active else ('Inactive' if sec_data.ufw.available else 'N/A') }}</div>
+      <small class="text-secondary">{{ sec_data.ufw.summary[:80] }}</small>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-doctor p-3">
+      <div class="text-secondary small">Total Log Errors</div>
+      <div class="metric-value text-danger">{{ logs_data.total_errors }}</div>
+      <small class="text-secondary">Sensitive values redacted automatically</small>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card card-doctor mb-4">
+      <div class="card-header">Suspicious IPs (SSH Threshold Exceeded)</div>
+      <div class="card-body">
+        {% if sec_data.suspicious_ips %}
+          {% for item in sec_data.suspicious_ips %}
+          <div class="border-bottom border-secondary pb-2 mb-2">
+            <strong>{{ item.ip }}</strong> &mdash; {{ item.failed_attempts }} failed attempts
+            <div class="small text-secondary">{{ item.recommended_action }}</div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p class="text-secondary mb-0">No IPs exceeded the failed login threshold.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card card-doctor">
+      <div class="card-header">Established External Connections</div>
+      <div class="table-responsive">
+        <table class="table table-doctor table-sm mb-0">
+          <thead><tr><th>Local</th><th>Remote</th><th>PID</th></tr></thead>
+          <tbody>
+            {% for c in sec_data.established_connections %}
+            <tr><td>{{ c.local }}</td><td>{{ c.remote }}</td><td>{{ c.pid }}</td></tr>
+            {% else %}
+            <tr><td colspan="3" class="text-secondary">No external connections reported or insufficient permissions.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card card-doctor">
+      <div class="card-header">Recent Categorized Log Errors</div>
+      <div class="card-body">
+        {% if logs_data.recent_errors %}
+          {% for err in logs_data.recent_errors[:10] %}
+          <div class="small border-bottom border-secondary pb-2 mb-2">
+            <span class="badge bg-secondary">{{ err.source }}</span>
+            <span class="badge bg-info text-dark">{{ err.category }}</span>
+            <div class="mt-1 text-light">{{ err.message }}</div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p class="text-secondary mb-0">No log errors detected or log files inaccessible on this host.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
