@@ -63,7 +63,6 @@ def create_app(test_config: Dict[str, Any] = None) -> Flask:
                     return jsonify({"error": "Authentication required"}), 401
                 return redirect(url_for("login"))
             return fn(*args, **kwargs)
-
         return wrapper
 
     def admin_required(fn: Callable) -> Callable:
