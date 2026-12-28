@@ -1,4 +1,5 @@
 """Configuration settings for Linux Server Doctor."""
+
 import os
 from pathlib import Path
 
