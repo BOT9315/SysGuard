@@ -63,6 +63,10 @@ SMTP_CONFIG = {
     "port": int(os.environ.get("LSD_SMTP_PORT", 587)),
     "username": os.environ.get("LSD_SMTP_USER", ""),
     "password": os.environ.get("LSD_SMTP_PASS", ""),
+    "from_addr": os.environ.get("LSD_SMTP_FROM", "doctor@localhost"),
+    "to_addr": os.environ.get("LSD_SMTP_TO", "admin@localhost"),
+    "use_tls": os.environ.get("LSD_SMTP_TLS", "true").lower() == "true",
+}
 
 
 #Optional future AI diagnosis toggle (disabled by default; rule-based is primary)
