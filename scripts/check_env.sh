@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Phase 1: Verify Ubuntu Server prerequisites for Linux Server Doctor.
-set -euo pipefail
 
+set -euo pipefail
 PATH="$PATH:/usr/sbin:/sbin"
 
 PASS=0
