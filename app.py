@@ -296,9 +296,7 @@ def create_app(test_config: Dict[str, Any] = None) -> Flask:
             "recent_alerts": alert_manager.list_alerts(limit=20, db_path=db_path),
         })
 
-    return app
-
-
+ 
 if __name__ == "__main__":
     application = create_app()
     application.run(host="127.0.0.1", port=5000, debug=False)
