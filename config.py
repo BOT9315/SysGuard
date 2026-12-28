@@ -31,7 +31,6 @@ THRESHOLDS = {
     "ssl_critical_days": int(os.environ.get("LSD_SSL_CRIT_DAYS", 7)),
     "backup_max_age_hours": int(os.environ.get("LSD_BACKUP_MAX_AGE_HOURS", 24)),
 }
-
 # Services to monitor (Ubuntu systemd unit names)
 MONITORED_SERVICES = ["nginx", "mysql", "ssh", "docker", "apache2"]
 
