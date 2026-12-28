@@ -35,7 +35,6 @@ def configure_logging() -> None:
         ],
     )
 
-
 def create_app(test_config: Dict[str, Any] = None) -> Flask:
     """Application factory for Flask web dashboard and API."""
     configure_logging()
