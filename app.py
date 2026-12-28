@@ -9,9 +9,7 @@ from werkzeug.security import check_password_hash
 
 import config
 from modules import (
-    alert_manager,
-    backup_monitor,
-    db,
+    
     diagnosis_engine,
     log_analyzer,
     network_monitor,
