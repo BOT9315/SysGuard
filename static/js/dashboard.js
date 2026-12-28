@@ -68,9 +68,4 @@ async function createBackupNow(btn) {
       alert(data.error || "Backup failed");
       return;
     }
-    alert(`Backup created: ${data.backup_name}\nSHA-256: ${data.checksum}`);
-    window.location.reload();
-  } finally {
-    btn.disabled = false;
-  }
-}
+   
