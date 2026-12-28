@@ -13,7 +13,6 @@ dependencies = [
     "psutil>=5.9.8,<7.0.0",
     "Werkzeug>=3.0.0,<4.0.0",
 ]
-
 [project.scripts]
 linux-doctor = "cli.doctor_cli:main"
 
