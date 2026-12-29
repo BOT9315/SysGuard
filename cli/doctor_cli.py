@@ -20,7 +20,6 @@ from modules import (
     system_monitor,
 )
 
-
 def cmd_status() -> int:
     sys_data = system_monitor.collect_system_metrics()
     svc_data = service_monitor.check_all_services()
