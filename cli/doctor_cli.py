@@ -169,6 +169,3 @@ def main(argv: Optional[List[str]] = None) -> int:
         return cmd_report(as_json=args.json)
     return COMMANDS[args.command]()
 
-
-if __name__ == "__main__":
-    raise SystemExit(main())
