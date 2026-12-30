@@ -11,7 +11,6 @@ def test_check_service_rejects_unknown_name():
 
 def test_check_service_parses_systemctl_output(monkeypatch):
     monkeypatch.setattr(service_monitor, "_systemctl_available", lambda: True)
-
     def fake_run(cmd, **_kwargs):
         svc = cmd[2]
         if svc == "nginx":
