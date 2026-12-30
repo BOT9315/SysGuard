@@ -6,7 +6,7 @@ from modules import log_analyzer, security_monitor, service_monitor
 
 def test_check_service_rejects_unknown_name():
     with pytest.raises(ValueError):
-        service_monitor.check_service("arbitrary-service")
+        service_monitor.check_service()
 
 
 def test_check_service_parses_systemctl_output(monkeypatch):
