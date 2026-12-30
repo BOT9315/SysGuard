@@ -43,7 +43,7 @@ def test_log_sanitization_redacts_secrets():
     assert "[REDACTED]" in sanitized
 
 
-def test_security_monitor_detects_ssh_bruteforce(tmp_path):
+def test_security_monitor_detects_ssh_bruteforce():
     auth_log = tmp_path / "auth.log"
     lines = [
         "Dec 18 10:00:01 host sshd[101]: Failed password for invalid user admin from 203.0.113.50 port 4444 ssh2\n"
