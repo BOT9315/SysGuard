@@ -26,7 +26,6 @@ def test_collect_system_metrics_shape():
     assert 0.0 <= metrics["ram_percent"] <= 100.0
     assert metrics["cpu_cores"] >= 1
 
-
 def test_record_and_query_metrics(tmp_path):
     db_file = tmp_path / "doctor_test.db"
     db.init_db(db_path=db_file)
