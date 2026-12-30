@@ -2,7 +2,6 @@
 from types import SimpleNamespace
 
 import pytest
-
 from modules import log_analyzer, security_monitor, service_monitor
 
 def test_check_service_rejects_unknown_name():
