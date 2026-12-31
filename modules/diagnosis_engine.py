@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import config
-from modules import (
+from modules import 
     backup_monitor,
     db,
     network_monitor,
@@ -241,8 +241,7 @@ def evaluate_snapshot(
         )
 
     return findings
-
-
+    
 def run_diagnosis(
     persist: bool = True,
     check_external_network: bool = True,
