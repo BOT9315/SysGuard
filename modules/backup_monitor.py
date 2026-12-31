@@ -90,7 +90,7 @@ def collect_backup_status(backup_dir: Optional[Path] = None, db_path: Optional[P
             conn.execute("SELECT * FROM backup_history ORDER BY id DESC LIMIT 15").fetchall()
         )
 
-    latest = 
+    latest = None
     stale = True
     if files:
         latest_file = files[0]
