@@ -8,7 +8,6 @@ from typing import Any, Dict, List, Optional
 import config
 from modules.db import db_session, rows_to_dicts, utc_now_iso
 
-
 def compute_sha256(file_path: Path) -> str:
     """Calculate SHA-256 checksum for backup integrity verification."""
     digest = hashlib.sha256()
