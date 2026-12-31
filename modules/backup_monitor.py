@@ -65,7 +65,6 @@ def create_config_backup(backup_dir: Optional[Path] = None, db_path: Optional[Pa
         )
     return record
 
-
 def verify_backup_integrity(backup_path: str, expected_checksum: Optional[str] = None) -> Dict[str, Any]:
     """Verify backup file exists, is non-empty, and matches SHA-256 checksum if provided."""
     target = Path(backup_path)
