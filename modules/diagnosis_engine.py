@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import config
-from modules import 
+from modules import (
     backup_monitor,
     db,
     network_monitor,
