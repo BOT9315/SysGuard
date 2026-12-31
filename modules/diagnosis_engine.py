@@ -13,7 +13,6 @@ from modules import (
     system_monitor,
 )
 
-
 def _finding(
     category: str,
     severity: str,
