@@ -12,7 +12,7 @@ def check_certificate(hostname: str, port: int = 443, timeout: float = 4.0) -> D
     context = ssl.create_default_context()
     try:
         with socket.create_connection((hostname, port), timeout=timeout) as sock:
-            with context.wrap_socket(sock, server_hostname=hostname) as ssock:
+            with context.wrap_socket(sock, server_hostname=hostname) as ssock
                 cert = ssock.getpeercert()
         not_after_raw = cert.get("notAfter")
         if not not_after_raw:
