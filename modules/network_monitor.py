@@ -8,7 +8,6 @@ import psutil
 
 import config
 
-
 def get_network_interfaces() -> List[Dict[str, Any]]:
     """List network interfaces, IPv4/IPv6 addresses, and link status."""
     addrs = psutil.net_if_addrs()
